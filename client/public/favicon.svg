@@ -1,5 +1,31 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect width="64" height="64" rx="14" fill="#060507"/>
-  <rect x="2" y="2" width="60" height="60" rx="12" fill="none" stroke="#A75B12" stroke-width="2.5"/>
-  <text x="32" y="40" text-anchor="middle" font-family="Arial, sans-serif" font-weight="900" font-size="22" fill="#FFFFFF">GM</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="125 265 765 425" fill="none">
+  <!-- Rueda delantera -->
+  <path
+    fill="#D9822B"
+    fill-rule="evenodd"
+    clip-rule="evenodd"
+    d="M226 499a91 91 0 1 0 0 182 91 91 0 0 0 0-182Zm12 15a77 77 0 1 1 0 154 77 77 0 0 1 0-154Z"
+  />
+  <!-- Rueda trasera -->
+  <path
+    fill="#D9822B"
+    fill-rule="evenodd"
+    clip-rule="evenodd"
+    d="M743 499a91 91 0 1 0 0 182 91 91 0 0 0 0-182Zm12 15a77 77 0 1 1 0 154 77 77 0 0 1 0-154Z"
+  />
+  <!-- Frente y letra G -->
+  <path
+    fill="#D9822B"
+    d="M135 454 L453 270 L435 315 L266 412 C355 430 416 496 416 582 L416 599 L544 599 L551 538 L521 538 L500 503 L582 503 L587 634 L376 638 C386 585 384 532 346 485 C304 434 228 432 135 454 Z"
+  />
+  <!-- Arco del tanque -->
+  <path
+    fill="#D9822B"
+    d="M388 378 C432 346 525 368 531 444 C504 394 445 362 388 378 Z"
+  />
+  <!-- Colín y letra M -->
+  <path
+    fill="#D9822B"
+    d="M559 472 L609 391 L755 372 L743 392 L878 374 L804 482 L828 411 L728 421 L703 461 L708 414 L609 425 Z"
+  />
 </svg>
