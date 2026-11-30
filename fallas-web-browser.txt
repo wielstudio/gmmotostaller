@@ -1,0 +1,137 @@
+================================================================================
+INFORME DE FALLAS WEB Y DE NAVEGADOR - gmmotostaller.com
+Fecha de analisis: 2026-11-30
+URL analizada: https://gmmotostaller.com/?utm_source=ig&utm_medium=social&utm_content=link_in_bio&fbclid=...
+Pagina secundaria: https://gmmotostaller.com/trabajos.html
+================================================================================
+
+1. RESUMEN DE FALLAS CRITICAS Y PRINCIPALES
+--------------------------------------------------------------------------------
+1) Mapa de Google ("Donde estamos") completamente roto / en negro tanto en
+   escritorio como en movil.
+2) Error HTTP 404 en consola por falta de favicon.ico.
+3) Galeria de imagenes desalineada y desproporcionada tanto en index.html
+   ("Trabajos reales") como en trabajos.html.
+4) Reproductor de YouTube aplastado en trabajos.html (altura por defecto de
+   150px sin relacion de aspecto 16:9).
+5) Accesibilidad deficiente (76/100 en Lighthouse): todas las imagenes carecen
+   de atributo alt, los <iframe> carecen de title y falta etiqueta <main>.
+6) SEO incompleto (80/100 en inicio, 60/100 en trabajos.html): faltan etiquetas
+   Open Graph / Twitter Cards, link canonical, meta description en trabajos.html
+   y textos alternativos en imagenes.
+
+
+2. ERRORES DE CONSOLA JAVASCRIPT
+--------------------------------------------------------------------------------
+- [ERROR] Failed to load resource: the server responded with a status of 404 ()
+  Causa: Peticion automatica a https://gmmotostaller.com/favicon.ico que
+  devuelve 404 Not Found.
+- [DEBUG] Search endpoint requested!
+  Origen: https://maps.gstatic.com/maps-api-v3/embed/js/67/1d/init_embed.js:301:352
+  Causa: Emitido al intentar resolver la direccion del iframe de Google Maps.
+- Nota: No se detectaron excepciones JavaScript propias del sitio.
+
+
+3. ERRORES DE RED Y RENDIMIENTO
+--------------------------------------------------------------------------------
+- GET https://gmmotostaller.com/favicon.ico -> 404 Not Found
+  No existe archivo favicon.ico ni etiquetas <link rel="icon"> en el <head>.
+- GET https://www.google.com/maps?q=Av.%20Cobo%20601&output=embed -> 301
+  Redirige a https://www.google.com/maps/embed?origin=mfe&pb=!1m2!2m1!1sAv.+Cobo+601.
+  Aunque responde 200, el embed legado no logra renderizar el mapa y su enlace
+  interno "Open in Maps" queda con URL invalida (about:invalid#zClosurez).
+- Politica de cache mejorable: ahorro potencial de 651,8 kB por tiempos de
+  cache cortos (cache-control: max-age=600 por defecto de GitHub Pages).
+
+
+4. IMAGENES: ATRIBUTOS ALT, PROPORCION Y OPTIMIZACION
+--------------------------------------------------------------------------------
+- 100% de las imagenes <img> carecen de atributo alt:
+  * index.html (<section class="galeria">): motor1.jpg, motor2.jpg, freno.jpg,
+    motor3.jpg.
+  * trabajos.html: electricidad.jpg, motor2.jpg.
+- Proporciones desparejas en "Trabajos reales" (index.html):
+  .grid img solo tiene width: 100% sin height fijo ni object-fit: cover:
+  * motor1.jpg: horizontal (1280x960 -> renderizada a 453x340).
+  * motor2.jpg (963x1280) y freno.jpg (1204x1600): verticales (453x603).
+  * motor3.jpg: muy alta (720x1600 -> renderizada a 453x1008 en escritorio).
+  Resultado: tarjetas con alturas muy desiguales, espacio vacio debajo de las
+  primeras 3 fotos en escritorio y scroll excesivo en movil.
+- Imagenes sin comprimir ni dimensionar (370,2 kB desperdiciados):
+  * freno.jpg: ~120,7 kB ahorrables.
+  * motor2.jpg: ~96,7 kB ahorrables.
+  * motor1.jpg: ~88,6 kB ahorrables.
+  * motor3.jpg: ~64,2 kB ahorrables.
+- Ninguna imagen usa loading="lazy" ni formatos modernos (WebP / AVIF).
+
+
+5. ENLACES, BOTONES Y FORMULARIOS
+--------------------------------------------------------------------------------
+- Formularios: no posee formularios HTML (toda conversion va a WhatsApp).
+- Mapa embebido roto: el <iframe> de Google Maps muestra un bloque negro de
+  300px de alto y su enlace interno queda en about:invalid#zClosurez.
+- Datos de contacto no interactivos: en Contacto, "Av. Cobo 601" y
+  "11 3379-8105" son parrafos <p> planos (en movil no permiten tocar para
+  llamar con tel: ni abrir el mapa).
+- Seguridad y UX en enlaces externos:
+  * "VER OPINIONES REALES EN GOOGLE" usa target="_blank" sin
+    rel="noopener noreferrer".
+  * Los enlaces a wa.me no usan target="_blank" ni rel="noopener noreferrer".
+- Boton flotante de WhatsApp (.whatsapp): solo usa el emoji de globo sin
+  aria-label ni texto accesible.
+
+
+6. PROBLEMAS VISUALES, DE DISENO Y RESPONSIVE (ESCRITORIO Y MOVIL 390x844)
+--------------------------------------------------------------------------------
+- Seccion "Donde estamos" vacia/negra de 300px tanto en escritorio como movil.
+- Espaciado roto entre "¿Por que elegir GM Motos?" y "Servicios": el boton
+  "VER TRABAJOS Y VIDEOS" esta dentro de <section class="servicios"> pero antes
+  del <h2>Servicios</h2>, quedando visualmente pegado al titulo "Servicios".
+- Grilla desbalanceada en "Servicios" (escritorio): 9 items + 1 boton naranja
+  ("LAVADO DE MOTOS") = 10 elementos en 6 columnas, dejando 2 columnas vacias a
+  la derecha en la segunda fila y mezclando tarjetas informativas con un CTA.
+- Pagina trabajos.html:
+  * .card iframe solo define width: 100% sin height ni aspect-ratio: 16/9,
+    quedando el video de YouTube aplastado a 150px de altura por defecto.
+  * Tarjetas con alturas desiguales (electricidad.jpg vs motor2.jpg vs iframe).
+  * Faltan tildes en titulos: "Trabajo de Restauracion Electrica" y
+    "Reparacion de Burro de Arranque".
+  * No tiene <footer> ni boton flotante de WhatsApp (inconsistencia con inicio).
+
+
+7. ACCESIBILIDAD, NAVEGACION Y SEO (LIGHTHOUSE)
+--------------------------------------------------------------------------------
+- index.html (Escritorio y Movil):
+  * Accessibility: 76 / 100
+  * Best Practices: 100 / 100
+  * SEO: 80 / 100
+  * Fallas: frame-title (iframe sin title), image-alt (4 img sin alt),
+    landmark-one-main (falta etiqueta <main>).
+- trabajos.html (Escritorio):
+  * Accessibility: 76 / 100
+  * Best Practices: 100 / 100
+  * SEO: 60 / 100
+  * Fallas: frame-title, image-alt, landmark-one-main y falta meta description.
+- Otros problemas de SEO y navegacion:
+  * Sin <link rel="canonical"> (importante por parametros utm_source / fbclid).
+  * Sin etiquetas Open Graph (og:title, og:description, og:image) ni Twitter
+    Cards para vista previa al compartir en WhatsApp o redes.
+  * Sin menu de navegacion (<nav>) hacia Servicios, Trabajos, Contacto o Mapa.
+
+
+8. ESTADO RESUMIDO POR SECCION
+--------------------------------------------------------------------------------
+- Header: Parcial (sin menu de navegacion, falta favicon.ico -> 404).
+- Hero: Funciona (imagen local.jpg y CTA visibles; link WhatsApp sin _blank).
+- ¿Por que elegir GM Motos?: Funciona (altura de texto variable sin centrado).
+- Boton "VER TRABAJOS Y VIDEOS": Parcial (mal ubicado dentro de .servicios).
+- Servicios: Parcial (grilla desbalanceada 6+4 con hueco a la derecha).
+- Trabajos reales: Con fallas (sin alt, proporciones dispares, sin optimizar).
+- Contacto: Parcial (telefono y direccion no clicables).
+- Opiniones de clientes: Funciona (target="_blank" sin rel="noopener noreferrer").
+- Donde estamos (iframe): ROTO (bloque negro, sin title, about:invalid).
+- CTA Final + WhatsApp flotante: Parcial (boton flotante sin aria-label).
+- Footer: Funciona (muy basico, ausente en trabajos.html).
+- trabajos.html: Con fallas (YouTube 150px alto, sin alt, sin tildes, sin
+  meta description, sin <main>, sin <footer>).
+================================================================================
